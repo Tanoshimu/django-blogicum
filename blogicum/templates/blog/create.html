@@ -1,0 +1,43 @@
+```django
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}
+  {% if '/edit/' in request.path %}
+    Редактирование публикации
+  {% elif '/delete/' in request.path %}
+    Удаление публикации
+  {% else %}
+    Добавление публикации
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <h2>
+    {% if '/edit/' in request.path %}
+      Редактирование публикации
+    {% elif '/delete/' in request.path %}
+      Удаление публикации
+    {% else %}
+      Добавление публикации
+    {% endif %}
+  </h2>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if not '/delete/' in request.path %}
+      {% bootstrap_form form %}
+    {% else %}
+      <p>Вы уверены, что хотите удалить публикацию?</p>
+      <p>{{ form.instance.title }}</p>
+      <p>{{ form.instance.text }}</p>
+    {% endif %}
+
+    {% if '/delete/' in request.path %}
+      {% bootstrap_button button_type="submit" content="Удалить" %}
+    {% else %}
+      {% bootstrap_button button_type="submit" content="Сохранить" %}
+    {% endif %}
+  </form>
+{% endblock %}
+```
